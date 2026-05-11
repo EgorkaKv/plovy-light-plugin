@@ -3,17 +3,12 @@ import 'package:flutter/services.dart';
 
 import 'plovlight_plugin_platform_interface.dart';
 
-/// An implementation of [PlovlightPluginPlatform] that uses method channels.
 class MethodChannelPlovlightPlugin extends PlovlightPluginPlatform {
-  /// The method channel used to interact with the native platform.
   @visibleForTesting
   final methodChannel = const MethodChannel('plovlight_plugin');
 
   @override
-  Future<String?> getPlatformVersion() async {
-    final version = await methodChannel.invokeMethod<String>(
-      'getPlatformVersion',
-    );
-    return version;
+  Future<void> toggleTorch(bool enable) async {
+    await methodChannel.invokeMethod<void>('toggleTorch', {'enable': enable});
   }
 }

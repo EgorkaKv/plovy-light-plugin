@@ -1,3 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-  package="com.example.plovlight_plugin">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FLASHLIGHT"/>
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false"/>
 </manifest>

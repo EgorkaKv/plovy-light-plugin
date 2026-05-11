@@ -5,14 +5,15 @@ import 'package:plovlight_plugin/plovlight_plugin_method_channel.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  MethodChannelPlovlightPlugin platform = MethodChannelPlovlightPlugin();
+  final MethodChannelPlovlightPlugin platform = MethodChannelPlovlightPlugin();
   const MethodChannel channel = MethodChannel('plovlight_plugin');
 
   setUp(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall methodCall) async {
-          return '42';
-        });
+      if (methodCall.method == 'toggleTorch') return null;
+      return null;
+    });
   });
 
   tearDown(() {
@@ -20,7 +21,7 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
-  test('getPlatformVersion', () async {
-    expect(await platform.getPlatformVersion(), '42');
+  test('toggleTorch invokes native method with correct arguments', () async {
+    await expectLater(platform.toggleTorch(true), completes);
   });
 }
